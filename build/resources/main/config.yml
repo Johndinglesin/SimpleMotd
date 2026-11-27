@@ -1,0 +1,23 @@
+web:
+  host: 127.0.0.1
+  port: 8765
+  password: ''
+updater:
+  enabled: true
+metrics:
+  enabled: true
+rotation:
+  enabled: false
+  interval-seconds: 60
+active: 0
+icon: ''
+motds:
+  - name: Welcome
+    lines:
+      - A Minecraft Server
+      - Welcome to our world
+    colors: ['#FFFFFF', '#FFFFFF']
+    gradients: [false, false]
+    gradientStarts: ['#EEEEEE', '#EEEEEE']
+    gradientEnds: ['#777777', '#777777']
+    icon: ''

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SimpleMotd</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><h1>SimpleMotd</h1><span id="status">Password required</span></header>
+    <section id="login" class="panel login-panel">
+      <h2>Open the editor</h2>
+      <p>Enter the password from the SimpleMotd config file.</p>
+      <form id="loginForm"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="button" type="submit">Continue</button><p id="loginError" class="error" hidden></p></form>
+    </section>
+    <div id="editorContent" hidden>
+      <section class="panel">
+        <div class="panel-title"><div><h2>MOTDs</h2><p>Choose a message to edit.</p></div><label class="toggle"><input id="rotation" type="checkbox"><span>Rotate messages</span></label></div>
+        <div id="profiles" class="profiles"></div>
+        <div class="fields">
+          <label for="motdName">Name</label>
+          <input id="motdName" maxlength="32" autocomplete="off">
+          <label for="lineOne">First line</label>
+          <textarea id="lineOne" maxlength="128" rows="2" placeholder="Welcome to the server"></textarea>
+          <div class="line-colors">
+            <div class="appearance-title"><h3>First line color</h3><select id="colorMode0"><option value="solid">Single color</option><option value="gradient">Gradient</option></select></div>
+            <div id="solidWrap0" class="solid-wrap"><label for="color0">Text color</label><input id="color0" type="color" value="#FFFFFF"></div>
+            <div id="gradientWrap0" class="gradient-wrap" hidden><label>Gradient ends <span><input id="gradientStart0" type="color" value="#EEEEEE"><div id="gradientScale0" class="gradient-scale"></div><input id="gradientEnd0" type="color" value="#777777"></span></label></div>
+          </div>
+          <label for="lineTwo">Second line</label>
+          <textarea id="lineTwo" maxlength="128" rows="2" placeholder="A place to build together"></textarea>
+          <div class="line-colors">
+            <div class="appearance-title"><h3>Second line color</h3><select id="colorMode1"><option value="solid">Single color</option><option value="gradient">Gradient</option></select></div>
+            <div id="solidWrap1" class="solid-wrap"><label for="color1">Text color</label><input id="color1" type="color" value="#FFFFFF"></div>
+            <div id="gradientWrap1" class="gradient-wrap" hidden><label>Gradient ends <span><input id="gradientStart1" type="color" value="#EEEEEE"><div id="gradientScale1" class="gradient-scale"></div><input id="gradientEnd1" type="color" value="#777777"></span></label></div>
+          </div>
+        </div>
+        <div class="icon-setting">
+          <div><h3>Server icon</h3><p>Use a separate icon for this message. Images are resized to 64 × 64.</p></div>
+          <div class="icon-actions"><img id="iconThumb" alt="Current server icon" hidden><label class="button secondary">Choose image<input id="iconUpload" type="file" accept="image/png,image/jpeg,image/gif"></label><button id="clearIcon" class="button secondary" type="button">Use default</button></div>
+        </div>
+      </section>
+      <section class="panel preview-panel">
+        <div class="panel-title"><div><h2>Server list preview</h2><p>Approximate preview of the Minecraft server list.</p></div></div>
+        <div class="server-row"><img id="previewIcon" alt=""><div class="server-copy"><div id="previewLineOne"></div><div id="previewLineTwo"></div></div><div class="server-info"><div class="signal"><i></i><i></i><i></i><i></i></div><span>26.3</span></div></div>
+      </section>
+      <footer><span>Changes save automatically.</span><span id="saved">Waiting for settings</span></footer>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
