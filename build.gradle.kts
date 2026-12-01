@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.johndinglesin"
-version = "0.1.3-beta"
+version = "0.1.4-beta"
 
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(25))
@@ -27,7 +27,7 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.shadowJar {
-    archiveFileName.set("SimpleMotdbeta0.1.3.jar")
+    archiveFileName.set("SimpleMotdbeta0.1.4.jar")
     relocate("com.google.gson", "com.johndinglesin.simplemotd.libs.gson")
     relocate("org.bstats", "com.johndinglesin.simplemotd.libs.bstats")
 }

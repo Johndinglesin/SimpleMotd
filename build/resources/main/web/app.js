@@ -7,6 +7,7 @@ let saveChain = Promise.resolve();
 let saveSequence = 0;
 let iconUrl = '';
 let iconRequest = 0;
+const defaultIcon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges"><path fill="#477238" d="M0 8h64v16H0z"/><path fill="#6a9144" d="M0 8h64v7H0z"/><path fill="#765b3a" d="M0 24h64v40H0z"/><path fill="#91704a" d="M8 32h8v8H8zm24 8h8v8h-8zm16-16h8v8h-8z"/><path fill="#5a452e" d="M20 24h8v8h-8zm28 24h8v8h-8z"/></svg>');
 
 async function request(url, options = {}) {
   const headers = new Headers(options.headers || {});
@@ -109,8 +110,8 @@ async function showProfileIcon(profile) {
   iconUrl = '';
   if (!profile.icon) {
     byId('iconThumb').removeAttribute('src');
-    byId('previewIcon').hidden = true;
-    byId('previewIcon').removeAttribute('src');
+    byId('previewIcon').src = defaultIcon;
+    byId('previewIcon').hidden = false;
     return;
   }
   try {
@@ -127,7 +128,8 @@ async function showProfileIcon(profile) {
   } catch {
     if (requestId !== iconRequest) return;
     byId('iconThumb').hidden = true;
-    byId('previewIcon').hidden = true;
+    byId('previewIcon').src = defaultIcon;
+    byId('previewIcon').hidden = false;
   }
 }
 
@@ -286,6 +288,7 @@ byId('iconUpload').onchange = event => {
   event.target.value = '';
 };
 byId('clearIcon').onclick = clearIcon;
+window.addEventListener('resize', () => data && updatePreview());
 
 setInterval(async () => {
   if (!data?.rotation) return;

@@ -58,6 +58,7 @@ public final class WebEditor {
         if (server != null) server.stop(1);
     }
 
+    @SuppressWarnings("null")
     private void settings(HttpExchange exchange) throws IOException {
         if (!authorized(exchange)) {
             unauthorized(exchange);

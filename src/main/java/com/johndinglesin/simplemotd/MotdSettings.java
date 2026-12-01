@@ -6,7 +6,9 @@ import java.util.List;
 public record MotdSettings(boolean rotation, int active, List<MotdProfile> motds, String icon) {
     public MotdSettings {
         if (motds == null || motds.isEmpty()) {
-            motds = new ArrayList<>(List.of(new MotdProfile(null, "Welcome", List.of("A Minecraft Server", "Welcome to our world"), List.of("#FFFFFF", "#FFFFFF"), List.of(false, false), List.of("#EEEEEE", "#EEEEEE"), List.of("#777777", "#777777"), icon)));
+            ArrayList<MotdProfile> defaults = new ArrayList<>();
+            defaults.add(new MotdProfile(null, "Welcome", List.of("A Minecraft Server", "Welcome to our world"), List.of("#FFFFFF", "#FFFFFF"), List.of(false, false), List.of("#EEEEEE", "#EEEEEE"), List.of("#777777", "#777777"), icon));
+            motds = defaults;
         } else {
             motds = new ArrayList<>(motds.subList(0, Math.min(12, motds.size())));
         }

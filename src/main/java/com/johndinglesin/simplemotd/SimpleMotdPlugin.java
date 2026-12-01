@@ -101,6 +101,7 @@ public final class SimpleMotdPlugin extends JavaPlugin implements Listener {
         catch (Exception exception) { getLogger().warning("Could not load the icon for " + profileId + ": " + exception.getMessage()); }
     }
 
+    @SuppressWarnings("null")
     private Component render(MotdProfile profile) {
         Component result = Component.empty();
         for (int i = 0; i < profile.lines().size(); i++) {
@@ -110,6 +111,7 @@ public final class SimpleMotdPlugin extends JavaPlugin implements Listener {
         return result;
     }
 
+    @SuppressWarnings("null")
     private Component renderLine(String text, String solidColor, boolean gradient, String gradientStart, String gradientEnd) {
         if (!gradient || text.isEmpty()) return Component.text(text).color(TextColor.color(Color.decode(solidColor).getRGB() & 0xFFFFFF));
         int[] points = text.codePoints().toArray();

@@ -1,5 +1,5 @@
 name: SimpleMotd
-version: 0.1.3-beta
+version: 0.1.4-beta
 main: com.johndinglesin.simplemotd.SimpleMotdPlugin
 api-version: '26.3'
 authors: [JohnDinglesin]

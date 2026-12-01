@@ -1,6 +1,7 @@
 # SimpleMotd
 
 SimpleMotd makes server MOTDs beautiful and super easy to manage using a simple web panel.
+The editor uses a dark, grid-based layout with a live Minecraft server-list preview.
 
 ## Requirements
 
@@ -10,7 +11,7 @@ SimpleMotd makes server MOTDs beautiful and super easy to manage using a simple 
 
 ## Install and sign in
 
-1. Copy `SimpleMotdbeta0.1.3.jar` to the server's `plugins` directory.
+1. Copy `SimpleMotdbeta0.1.4.jar` to the server's `plugins` directory.
 2. Start the server. SimpleMotd creates `plugins/SimpleMotd/config.yml` and generates a password if `web.password` is blank.
 3. Open that config file and copy the value of `web.password`.
 4. On the server computer, open `http://127.0.0.1:8765` and enter the password.
